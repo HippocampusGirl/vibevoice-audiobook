@@ -1,0 +1,3 @@
+[submodule "vibevoice"]
+	path = vibevoice
+	url = git@github.com:vibevoice-community/VibeVoice.git
