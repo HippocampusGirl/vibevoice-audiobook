@@ -5,7 +5,8 @@ requires-python = "~=3.13"
 dependencies = []
 
 [project.scripts]
-vibevoice-audiobook = "vibevoice_audiobook.cli:main"
+vibevoice-audiobook-script = "vibevoice_audiobook.cli:script"
+vibevoice-audiobook-speak = "vibevoice_audiobook.cli:speak"
 
 [build-system]
 requires = ["setuptools", "setuptools_scm", "wheel"]
@@ -31,9 +32,22 @@ no-build-isolation = ["transformer-engine-torch"]
 [tool.pixi.pypi-dependencies]
 vibevoice-audiobook = { path = ".", editable = true }
 
-[tool.pixi.dependencies]
-pip = "*"
+vibevoice = { path = "vibevoice", editable = true }
 
+[tool.pixi.dependencies]
+google-genai = "*"
+
+# accelerate = "*"
+# hf-xet = "*"
+# safetensors = "*"
+# transformers = "*"
+
+# pytorch = { version = "*", build = "*cuda*" }
+# flash-attn = "*"
+# triton = "*"
+
+# loguru = "*"
+# tqdm = "*"
 
 [tool.pixi.feature.development.dependencies]
 jupyterlab = "*"
@@ -43,3 +57,7 @@ ruff = "*"
 
 [tool.pixi.environments]
 default = { features = ["development"], solve-group = "default" }
+
+[[tool.mypy.overrides]]
+module = ["vibevoice.*"]
+ignore_missing_imports = true
