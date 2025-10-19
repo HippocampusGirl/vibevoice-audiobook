@@ -1,0 +1,45 @@
+[project]
+name = "vibevoice-audiobook"
+dynamic = ["version"]
+requires-python = "~=3.13"
+dependencies = []
+
+[project.scripts]
+vibevoice-audiobook = "vibevoice_audiobook.cli:main"
+
+[build-system]
+requires = ["setuptools", "setuptools_scm", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools_scm]
+version_scheme = "no-guess-dev"
+
+[tool.pixi.project]
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[tool.pixi.system-requirements]
+linux = "4.18"
+cuda = "12"
+
+[tool.pixi.pypi-options]
+no-build-isolation = ["transformer-engine-torch"]
+
+[tool.pixi.pypi-dependencies]
+vibevoice-audiobook = { path = ".", editable = true }
+
+[tool.pixi.dependencies]
+pip = "*"
+
+
+[tool.pixi.feature.development.dependencies]
+jupyterlab = "*"
+ipywidgets = "*"
+mypy = "*"
+ruff = "*"
+
+[tool.pixi.environments]
+default = { features = ["development"], solve-group = "default" }
