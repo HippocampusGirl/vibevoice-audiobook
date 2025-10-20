@@ -1,7 +1,7 @@
 [project]
 name = "vibevoice-audiobook"
 dynamic = ["version"]
-requires-python = "~=3.13"
+requires-python = "~=3.12"
 dependencies = []
 
 [project.scripts]
@@ -27,7 +27,7 @@ linux = "4.18"
 cuda = "12"
 
 [tool.pixi.pypi-options]
-no-build-isolation = ["transformer-engine-torch"]
+no-build-isolation = ["flash-attn"]
 
 [tool.pixi.pypi-dependencies]
 vibevoice-audiobook = { path = ".", editable = true }
@@ -37,17 +37,16 @@ vibevoice = { path = "vibevoice", editable = true }
 [tool.pixi.dependencies]
 google-genai = "*"
 
-# accelerate = "*"
-# hf-xet = "*"
-# safetensors = "*"
-# transformers = "*"
+accelerate = "==1.6.0"
+hf-xet = "*"
+safetensors = "*"
+transformers = "==4.51.3"
+datasets = "==3.5.0"
 
-# pytorch = { version = "*", build = "*cuda*" }
-# flash-attn = "*"
-# triton = "*"
-
-# loguru = "*"
-# tqdm = "*"
+pytorch = { version = "*", build = "*cuda*" }
+flash-attn = "*"
+triton = "*"
+# nvidia-apex = "*"
 
 [tool.pixi.feature.development.dependencies]
 jupyterlab = "*"
